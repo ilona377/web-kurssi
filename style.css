@@ -589,3 +589,20 @@ textarea::placeholder {
 	margin-top: var(--space-m);
 	font-weight: 600;
 }
+
+/* hidden-attribuutti piilottaa aina, vaikka elementillä olisi oma display */
+[hidden] {
+	display: none !important;
+}
+
+/* ---------- 16. E5: vähemmän liikettä, jos käyttäjä niin haluaa ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

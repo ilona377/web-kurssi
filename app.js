@@ -218,7 +218,7 @@ async function lataaOttelut() {
 }
 
 async function lataaHarjoitukset() {
-  harjoitukset.viesti.textContent = 'Ladataan harjoitusaikoja…';
+  harjoitukset.viesti.textContent = 'Päivitetään harjoitusaikoja…';
   harjoitukset.lista.setAttribute('aria-busy', 'true');
   try {
     const seura = await haeUudelleenyrittaen(apiUrl('/customer'));
@@ -246,7 +246,9 @@ async function lataaHarjoitukset() {
     suodata(valittu, { paivitaTila: false });
   } catch (virhe) {
     console.error(virhe);
-    harjoitukset.viesti.textContent = 'Harjoitusaikoja ei voitu ladata. Yritä uudelleen hetken päästä päivittämällä sivu.';
+    harjoitukset.viesti.textContent = harjoitukset.lista.children.length > 0
+      ? 'Harjoitusaikoja ei voitu päivittää juuri nyt. Alla on viimeisin tallennettu vuorolista.'
+      : 'Harjoitusaikoja ei voitu ladata. Yritä uudelleen hetken päästä päivittämällä sivu.';
     harjoitukset.viesti.classList.add('is-error');
   } finally {
     harjoitukset.lista.removeAttribute('aria-busy');
@@ -256,6 +258,8 @@ async function lataaHarjoitukset() {
 
 // ─── 3. Joukkuesuodatin ladatulle datalle (listing.html) ───────────────
 const suodatinNapit = document.querySelectorAll('[data-suodatin]');
+// Ilman JavaScriptiä suodatinta ei näytetä, koska sen napit eivät tekisi mitään
+document.querySelector('.suodatin')?.removeAttribute('hidden');
 let valittu = 'kaikki';
 
 const ryhmaNimet = { juniorit: 'juniorien', naiset: 'naisten', miehet: 'miesten' };
@@ -333,6 +337,8 @@ function poistaVirhe(kentta) {
 }
 
 if (lomake && lomakeTila) {
+  // Ilman JavaScriptiä lomake on piilossa ja sivu neuvoo tulemaan suoraan harjoituksiin
+  lomake.hidden = false;
   // Otetaan tarkistus omiin käsiin. Ilman JavaScriptiä selaimen omat tarkistukset toimivat yhä.
   lomake.noValidate = true;
   const kentat = lomake.querySelectorAll('input, select, textarea');

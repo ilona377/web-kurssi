@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kokeiluharjoitus – Lapuan Lepakot ry</title>
+  <title>Ilmainen kokeiluharjoitus · Lapuan Lepakot ry</title>
+  <meta name="description" content="Ilmoittaudu maksuttomaan salibandyn kokeiluharjoitukseen Lapualla. Aiempaa kokemusta ei tarvita, mailan ja suojalasit saat lainaksi.">
+  <meta property="og:title" content="Ilmainen kokeiluharjoitus · Lapuan Lepakot ry">
+  <meta property="og:description" content="Ilmoittaudu maksuttomaan salibandyn kokeiluharjoitukseen Lapualla. Aiempaa kokemusta ei tarvita, mailan ja suojalasit saat lainaksi.">
+  <meta property="og:image" content="https://ilona377.github.io/web-kurssi/images/share.jpg">
+  <meta property="og:url" content="https://ilona377.github.io/web-kurssi/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -60,9 +70,10 @@
     <!-- Ilmoittautumislomake -->
     <section aria-labelledby="otsikko-lomake">
       <h2 id="otsikko-lomake">Ilmoittautumislomake</h2>
+      <p>Pääset mukaan myös ilman lomaketta: tule hallille harjoitusvuoron alkuun ja kerro valmentajalle, että tulit kokeilemaan. Kysyttävää? Seuran yhteyshenkilö on Jari Hietala.</p>
       <p class="huomautus">Lomake ei ole vielä yhteydessä seuran sähköpostiin. Se tarkistaa ilmoittautumisen ja kertoo, kun se on valmis.</p>
 
-      <form id="ilmoittautuminen" class="lomake">
+      <form id="ilmoittautuminen" class="lomake" hidden>
         <p class="required-info">Tähdellä (*) merkityt kentät ovat pakollisia.</p>
 
         <div class="form-group">

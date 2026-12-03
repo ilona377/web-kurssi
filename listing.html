@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ottelut ja harjoitukset – Lapuan Lepakot ry</title>
+  <title>Otteluohjelma, tulokset ja harjoitusajat · Lapuan Lepakot</title>
+  <meta name="description" content="Lapuan Lepakoiden tulevat ottelut, tulokset ja viikoittaiset harjoitusvuorot Lapuan liikuntahallissa. Suodata oman joukkueen mukaan.">
+  <meta property="og:title" content="Otteluohjelma, tulokset ja harjoitusajat · Lapuan Lepakot">
+  <meta property="og:description" content="Lapuan Lepakoiden tulevat ottelut, tulokset ja viikoittaiset harjoitusvuorot Lapuan liikuntahallissa. Suodata oman joukkueen mukaan.">
+  <meta property="og:image" content="https://ilona377.github.io/web-kurssi/images/share.jpg">
+  <meta property="og:url" content="https://ilona377.github.io/web-kurssi/listing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -36,13 +46,13 @@
     <h1>Otteluohjelma ja harjoitusajat</h1>
     <p class="johdanto">Kaikkien joukkueiden tulevat pelit, tulokset ja harjoitusajat yhdessä paikassa. Tiedot päivittyvät suoraan seuran otteluohjelmasta.</p>
 
-    <div class="suodatin" role="group" aria-label="Näytä joukkue">
+    <div class="suodatin" role="group" aria-label="Näytä joukkue" hidden>
       <button type="button" data-suodatin="kaikki" aria-pressed="true">Kaikki</button>
       <button type="button" data-suodatin="juniorit" aria-pressed="false">Juniorit</button>
       <button type="button" data-suodatin="naiset" aria-pressed="false">Naiset</button>
       <button type="button" data-suodatin="miehet" aria-pressed="false">Miehet</button>
     </div>
-    <p id="ottelu-tila" class="suodatin-tila" role="status"></p>
+    <p id="ottelu-tila" class="suodatin-tila" role="status">Kauden ottelut ja tulokset päivittyvät tälle sivulle seuran otteluohjelmasta. Jos ne eivät näy, kysy otteluista valmentajalta harjoituksissa: harjoitusajat ovat alla.</p>
 
     <!-- 1. Tulevat ottelut (rajapinnasta) -->
     <section aria-labelledby="otsikko-tulevat">
@@ -61,10 +71,41 @@
     <!-- 3. Harjoitusajat (rajapinnan /customer-tiedoista) -->
     <section aria-labelledby="otsikko-harjoitukset">
       <h2 id="otsikko-harjoitukset">Harjoitusajat</h2>
-      <p id="harjoitus-viesti" class="harjoitus-viesti"></p>
-      <ul id="harjoitus-lista" class="kortit"></ul>
+      <p id="harjoitus-viesti" class="harjoitus-viesti">Viikoittaiset vuorot. Muutoksista ilmoitetaan joukkueiden valmentajille.</p>
+      <ul id="harjoitus-lista" class="kortit">
+        <li class="kortti" data-joukkue="juniorit">
+          <span class="joukkue">Pojat P12</span>
+          <h3 class="kortti__paiva">Maanantai</h3>
+          <p class="aika">17.00–18.30</p>
+          <p class="paikka">Lapuan liikuntahalli</p>
+        </li>
+        <li class="kortti" data-joukkue="juniorit">
+          <span class="joukkue">Tytöt T12</span>
+          <h3 class="kortti__paiva">Tiistai</h3>
+          <p class="aika">16.30–18.00</p>
+          <p class="paikka">Lapuan liikuntahalli</p>
+        </li>
+        <li class="kortti" data-joukkue="juniorit">
+          <span class="joukkue">Pojat P15</span>
+          <h3 class="kortti__paiva">Keskiviikko</h3>
+          <p class="aika">16.30–18.00</p>
+          <p class="paikka">Lapuan liikuntahalli</p>
+        </li>
+        <li class="kortti" data-joukkue="naiset">
+          <span class="joukkue">Naiset</span>
+          <h3 class="kortti__paiva">Torstai</h3>
+          <p class="aika">19.30–21.00</p>
+          <p class="paikka">Lapuan liikuntahalli</p>
+        </li>
+        <li class="kortti" data-joukkue="miehet">
+          <span class="joukkue">Miehet</span>
+          <h3 class="kortti__paiva">Sunnuntai</h3>
+          <p class="aika">16.30–18.00</p>
+          <p class="paikka">Lapuan liikuntahalli</p>
+        </li>
+      </ul>
       <p class="tyhja" hidden>Ei harjoitusvuoroja tällä valinnalla.</p>
-      <p id="yhteyshenkilo" class="yhteyshenkilo" hidden></p>
+      <p id="yhteyshenkilo" class="yhteyshenkilo">Kysyttävää harjoituksista? Yhteyshenkilö: Jari Hietala.</p>
     </section>
 
     <!-- Korttien pohjat: app.js täyttää ne textContentilla -->

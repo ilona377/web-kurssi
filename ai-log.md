@@ -29,6 +29,13 @@ Käytin Claudea. En ollut tehnyt nettisivuja ennen, joten käytin sitä aika pal
 - **Suodatin:** E3:n joukkuesuodatin toimii nyt ladatuille otteluille ja harjoitusajoille. Rajapinnan joukkueet P12, T12 ja P15 näkyvät junioreina.
 - **Testaus:** tekoäly testasi kaikki tilat. Itse kokeilin sivua selaimessa ja katsoin Network-välilehdeltä, että pyynnöt menevät oikealle asiakasnumerolle.
 
+## E5
+
+- **Toimii ilman JavaScriptiä:** pyysin tekemään E5:n luentojen 9 ja 10 tarkistuslistan mukaan. Tekoäly lisäsi varasisällön: harjoitusajat ovat HTML:ssä, ja suodatin ja lomake näkyvät vain, kun JavaScript toimii. Lomakkeen kohdalla kerrotaan toinen tapa tulla mukaan.
+- **Hakukoneet:** omat otsikot ja kuvaukset jokaiselle sivulle, Open Graph -tagit, jakokuva, favicon, robots.txt, sitemap.xml ja 404-sivu täysillä osoitteilla. Tekoäly teki kuvat ja tiedostot.
+- **performance.md:** tekoäly mittasi etusivun ennen ja jälkeen hitaalla mobiiliyhteydellä. Lighthouse-luvut mittasin itse Chromessa.
+- **prefers-reduced-motion:** liike pois käyttäjille, jotka ovat valinneet sen.
+
 ## Mitä opin
 
 Opin, miten CSS-muuttujat ja tumma tila toimivat, ja ettei brändin väri aina käy tekstiin sellaisenaan. Jatkossa yritän kirjoittaa enemmän itse ja kysyä vasta, kun jumitan.
