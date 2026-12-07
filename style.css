@@ -590,6 +590,21 @@ textarea::placeholder {
 	font-weight: 600;
 }
 
+/* Näytä lisää -nappi otteluiden alla */
+.nayta-lisaa {
+	margin-top: var(--space-l);
+}
+
+.nayta-lisaa:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.kortti:focus-visible {
+	outline: 3px solid var(--color-primary-text);
+	outline-offset: 3px;
+}
+
 /* hidden-attribuutti piilottaa aina, vaikka elementillä olisi oma display */
 [hidden] {
 	display: none !important;

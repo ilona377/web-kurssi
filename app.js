@@ -106,6 +106,7 @@ function teeOttelukortti(ottelu, { seuraava = false } = {}) {
   const kortti = ottelut.pohja.content.firstElementChild.cloneNode(true);
   const jk = joukkue(ottelu.team);
   kortti.dataset.joukkue = jk.ryhma;
+  if (ottelu.id != null) kortti.dataset.id = ottelu.id;
 
   kortti.querySelector('.joukkue').textContent =
     `${jk.nimi} · ${ottelu.home === false ? 'vierasottelu' : 'kotiottelu'}`;
@@ -156,66 +157,112 @@ function onPelattu(ottelu) {
   return Boolean(ottelu.result) || (ottelu.date != null && ottelu.date < tanaan);
 }
 
-// Hakee kaikki sivut: rajapinta antaa next-kursorin, kunnes lista loppuu
-async function haeKaikkiOttelut() {
-  const kaikki = [];
-  let kursori = null;
-  let sivuja = 0;
-  do {
-    const sivu = await haeUudelleenyrittaen(apiUrl('/items', { limit: 50, cursor: kursori }), naytaTila);
-    kaikki.push(...(sivu.items ?? []));
-    kursori = sivu.next ?? null;
-    sivuja++;
-  } while (kursori && sivuja < 20);
-  return kaikki;
+// Ladatut ottelut ja seuraavan sivun kursori. Kursori annetaan rajapinnalle
+// takaisin sellaisenaan. next = null tarkoittaa, että kaikki on ladattu.
+let ladatut = [];
+let seuraavaSivu = null;
+let otteluita = 0; // rajapinnan ilmoittama kokonaismäärä (total)
+const lisaaNappi = document.querySelector('#nayta-lisaa');
+
+function tulevatJarjestyksessa(lista) {
+  return lista
+    .filter((o) => !onPelattu(o))
+    .sort((a, b) => `${a.date ?? '9999'}${a.time ?? ''}`.localeCompare(`${b.date ?? '9999'}${b.time ?? ''}`));
 }
 
-let otteluita = 0;
+function pelatutJarjestyksessa(lista) {
+  return lista
+    .filter(onPelattu)
+    .sort((a, b) => `${b.date ?? ''}${b.time ?? ''}`.localeCompare(`${a.date ?? ''}${a.time ?? ''}`));
+}
 
-async function lataaOttelut() {
+function piirraOttelut() {
+  const tulevat = tulevatJarjestyksessa(ladatut);
+  const enintaan = Number(ottelut.tulevat.dataset.enintaan) || tulevat.length;
+  ottelut.tulevat.replaceChildren(
+    ...tulevat.slice(0, enintaan).map((o, i) => teeOttelukortti(o, { seuraava: i === 0 })),
+  );
+  ottelut.tulokset?.replaceChildren(...pelatutJarjestyksessa(ladatut).map((o) => teeOttelukortti(o)));
+}
+
+function kerroMaara() {
+  if (otteluita === 0) {
+    naytaTila('Otteluohjelma on tällä hetkellä tyhjä. Uusia otteluita lisätään kauden edetessä.');
+    naytaTyhjat();
+    return;
+  }
+  if (!ottelut.tulokset) {
+    // Etusivu: vain muutama seuraava ottelu
+    const tulevia = Math.min(Number(ottelut.tulevat.dataset.enintaan) || 3, tulevatJarjestyksessa(ladatut).length);
+    naytaTila(tulevia === 0
+      ? 'Tulevia otteluita ei ole juuri nyt. Katso tulokset otteluohjelmasta.'
+      : `Näytetään ${tulevia} seuraavaa ottelua.`);
+    return;
+  }
+  suodata(valittu);
+}
+
+// more = false: ensimmäinen sivu, more = true: Näytä lisää -napin painallus
+async function lataaOttelut({ more = false } = {}) {
   const listat = [ottelut.tulevat, ottelut.tulokset].filter(Boolean);
-  naytaTila('Ladataan otteluohjelmaa…');
+  naytaTila(more ? 'Ladataan lisää otteluita…' : 'Ladataan otteluohjelmaa…', {});
   for (const lista of listat) lista.setAttribute('aria-busy', 'true');
+  if (lisaaNappi) lisaaNappi.disabled = true;
 
   try {
-    const kaikki = await haeKaikkiOttelut();
-    otteluita = kaikki.length;
+    // Etusivu hakee kerralla enintään 50, jotta seuraavat ottelut löytyvät yhdellä pyynnöllä.
+    // Otteluohjelma käyttää rajapinnan oletussivua ja Näytä lisää -nappia.
+    const parametrit = ottelut.tulokset
+      ? { cursor: more ? seuraavaSivu : null }
+      : { limit: 50 };
+    const sivu = await haeUudelleenyrittaen(apiUrl('/items', parametrit), naytaTila);
+    const uudet = sivu.items ?? [];
 
-    const tulevat = kaikki
-      .filter((o) => !onPelattu(o))
-      .sort((a, b) => `${a.date ?? '9999'}${a.time ?? ''}`.localeCompare(`${b.date ?? '9999'}${b.time ?? ''}`));
-    const pelatut = kaikki
-      .filter(onPelattu)
-      .sort((a, b) => `${b.date ?? ''}${b.time ?? ''}`.localeCompare(`${a.date ?? ''}${a.time ?? ''}`));
+    ladatut = more ? ladatut.concat(uudet) : uudet;
+    seuraavaSivu = sivu.next ?? null;
+    otteluita = sivu.total ?? ladatut.length;
 
-    const enintaan = Number(ottelut.tulevat.dataset.enintaan) || tulevat.length;
-    ottelut.tulevat.replaceChildren(
-      ...tulevat.slice(0, enintaan).map((o, i) => teeOttelukortti(o, { seuraava: i === 0 })),
-    );
-    ottelut.tulokset?.replaceChildren(...pelatut.map((o) => teeOttelukortti(o)));
+    // Etusivulla ei ole Näytä lisää -nappia. Jos rajapinta antoi vain vanhoja otteluita,
+    // haetaan seuraava sivu, kunnes tarvittavat tulevat ottelut löytyvät tai lista loppuu.
+    if (!ottelut.tulokset) {
+      const tarvitaan = Number(ottelut.tulevat.dataset.enintaan) || 3;
+      let haettu = 1;
+      while (seuraavaSivu && tulevatJarjestyksessa(ladatut).length < tarvitaan && haettu < 10) {
+        const lisa = await haeUudelleenyrittaen(apiUrl('/items', { limit: 50, cursor: seuraavaSivu }), naytaTila);
+        ladatut = ladatut.concat(lisa.items ?? []);
+        seuraavaSivu = lisa.next ?? null;
+        haettu++;
+      }
+    }
 
-    if (kaikki.length === 0) {
-      naytaTila('Otteluohjelma on tällä hetkellä tyhjä. Uusia otteluita lisätään kauden edetessä.');
-      naytaTyhjat();
-    } else if (ottelut.tulokset) {
-      suodata(valittu);
-    } else if (tulevat.length === 0) {
-      naytaTila('Tulevia otteluita ei ole juuri nyt. Katso tulokset otteluohjelmasta.');
-    } else {
-      naytaTila(`Näytetään ${Math.min(enintaan, tulevat.length)} seuraavaa ottelua.`);
+    piirraOttelut();
+    kerroMaara();
+
+    if (lisaaNappi) lisaaNappi.hidden = seuraavaSivu == null;
+
+    // Näppäimistön käyttäjä jatkaa ensimmäisestä uudesta ottelusta
+    if (more && uudet.length > 0) {
+      const ensimmainen = document.querySelector(`[data-id="${CSS.escape(String(uudet[0].id))}"]`);
+      ensimmainen?.setAttribute('tabindex', '-1');
+      ensimmainen?.focus();
     }
   } catch (virhe) {
     console.error(virhe);
     naytaTila(
       virhe.status === 429
-        ? 'Palvelin on yhä kiireinen, joten otteluohjelmaa ei voitu ladata. Yritä uudelleen hetken päästä.'
-        : 'Otteluohjelmaa ei voitu ladata. Yritä uudelleen hetken päästä päivittämällä sivu.',
+        ? 'Palvelin on yhä kiireinen, joten otteluita ei voitu ladata. Yritä uudelleen hetken päästä.'
+        : more
+          ? 'Lisää otteluita ei voitu ladata. Yritä uudelleen Näytä lisää -napista.'
+          : 'Otteluohjelmaa ei voitu ladata. Yritä uudelleen hetken päästä päivittämällä sivu.',
       { virhe: true },
     );
   } finally {
     for (const lista of listat) lista.removeAttribute('aria-busy');
+    if (lisaaNappi) lisaaNappi.disabled = false;
   }
 }
+
+lisaaNappi?.addEventListener('click', () => lataaOttelut({ more: true }));
 
 async function lataaHarjoitukset() {
   harjoitukset.viesti.textContent = 'Päivitetään harjoitusaikoja…';
@@ -284,9 +331,16 @@ function suodata(ryhma, { paivitaTila = true } = {}) {
 
   // Tilariviä ei muuteta, jos ottelut ovat vielä latautumassa tai lataus epäonnistui
   if (!paivitaTila || otteluita === 0 || !ottelut.tila) return;
-  naytaTila(ryhma === 'kaikki'
-    ? `Näytetään kaikki ottelut: ${naytetaan} / ${otteluita}.`
-    : `Näytetään ${ryhmaNimet[ryhma]} ottelut: ${naytetaan} / ${otteluita}.`);
+  const kaikkiLadattu = seuraavaSivu == null;
+  if (ryhma === 'kaikki') {
+    naytaTila(kaikkiLadattu
+      ? `Näytetään kaikki ottelut: ${naytetaan} / ${otteluita}.`
+      : `Näytetään ${naytetaan} / ${otteluita} ottelua. Loput saat näkyviin Näytä lisää -napista.`);
+  } else {
+    naytaTila(kaikkiLadattu
+      ? `Näytetään ${ryhmaNimet[ryhma]} ottelut: ${naytetaan} / ${otteluita}.`
+      : `Näytetään ${ryhmaNimet[ryhma]} ottelut ladatuista: ${naytetaan} (ladattu ${ladatut.length} / ${otteluita}).`);
+  }
 }
 
 for (const nappi of suodatinNapit) {

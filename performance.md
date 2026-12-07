@@ -2,7 +2,7 @@
 
 Mittasin ennen kuin muutin mitään (E4-versio) ja uudelleen E5-muutosten jälkeen.
 
-**Olosuhteet:** välimuisti pois, mobiilinäkymä (412 × 823), hidas 4G (1,6 Mbit/s, 150 ms viive) ja 4× hidastettu suoritin. Jokainen luku on kolmen latauksen mediaani. Ottelut tulivat kurssin rajapinnan samalla datalla molemmissa mittauksissa.
+**Olosuhteet:** mitattu Chromium-selaimella Playwrightin avulla. Välimuisti pois, mobiilinäkymä (412 × 823), hidas 4G (1,6 Mbit/s, 150 ms viive) ja 4× hidastettu suoritin. Jokainen luku on kolmen latauksen mediaani. Ottelut tulivat kurssin rajapinnan samalla datalla molemmissa mittauksissa.
 
 ## Etusivu (index.html)
 
@@ -10,7 +10,6 @@ Mittasin ennen kuin muutin mitään (E4-versio) ja uudelleen E5-muutosten jälke
 |---|---|---|
 | Siirretty | 34,6 kt | 36,5 kt |
 | Pyynnöt | 4 | 4 |
-| Lighthouse perf. | _täytä_ | _täytä_ |
 | FCP | 0,55 s | 0,54 s |
 | LCP | 0,55 s | 0,54 s |
 

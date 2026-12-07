@@ -33,7 +33,8 @@ Käytin Claudea. En ollut tehnyt nettisivuja ennen, joten käytin sitä aika pal
 
 - **Toimii ilman JavaScriptiä:** pyysin tekemään E5:n luentojen 9 ja 10 tarkistuslistan mukaan. Tekoäly lisäsi varasisällön: harjoitusajat ovat HTML:ssä, ja suodatin ja lomake näkyvät vain, kun JavaScript toimii. Lomakkeen kohdalla kerrotaan toinen tapa tulla mukaan.
 - **Hakukoneet:** omat otsikot ja kuvaukset jokaiselle sivulle, Open Graph -tagit, jakokuva, favicon, robots.txt, sitemap.xml ja 404-sivu täysillä osoitteilla. Tekoäly teki kuvat ja tiedostot.
-- **performance.md:** tekoäly mittasi etusivun ennen ja jälkeen hitaalla mobiiliyhteydellä. Lighthouse-luvut mittasin itse Chromessa.
+- **performance.md:** tekoäly mittasi etusivun ja otteluohjelman ennen ja jälkeen hitaalla mobiiliyhteydellä (siirretty data, pyynnöt, FCP ja LCP). Lighthousea en käyttänyt.
+- **Näytä lisää:** E5-tarkistin huomautti, ettei kaikkia otteluita saanut näkyviin, kun rajapinta antoi ne 5 kerrallaan. Sivu haki kaikki sivut automaattisesti ennen kuin näytti mitään. Tekoäly vaihtoi tilalle kurssin mallin mukaisen Näytä lisää -napin, joka seuraa nextiä ja piiloutuu, kun ottelut loppuvat. Samalla korjattiin etusivu: se hakee seuraavan sivun vain, jos tulevia otteluita ei vielä löytynyt kolmea.
 - **prefers-reduced-motion:** liike pois käyttäjille, jotka ovat valinneet sen.
 
 ## Mitä opin
