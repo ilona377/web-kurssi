@@ -8,6 +8,16 @@
 const infoMenu = document.querySelector('#info-menu');
 
 if (infoMenu) {
+  // Suljetaan valikko, kun fokus siirtyy pois siitä, ettei auki jäänyt
+  // valikko peitä seuraavaa fokusoitua kohtaa (WCAG 2.4.11)
+  const infoButton = document.querySelector('#info-button');
+  infoMenu.addEventListener('focusout', (event) => {
+    const minne = event.relatedTarget;
+    if (minne && !infoMenu.contains(minne) && minne !== infoButton) {
+      infoMenu.hidePopover();
+    }
+  });
+
   infoMenu.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
       infoMenu.hidePopover();

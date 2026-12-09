@@ -142,7 +142,7 @@ button,
 	justify-content: center;
 	min-height: var(--touch-size);
 	padding: var(--space-s) var(--space-l);
-	border: 0;
+	border: 2px solid transparent;      /* näkyy reunana pakotetuissa väreissä (WCAG 1.4.11) */
 	border-radius: var(--radius);
 	color: var(--color-on-primary);     /* tumma teksti: valkoinen jäisi 2.9:1 */
 	background: var(--color-primary);
@@ -509,6 +509,12 @@ textarea::placeholder {
 	color: var(--color-on-primary);
 }
 
+/* Valinta näkyy muutenkin kuin värinä: valintamerkki (WCAG 1.4.1) */
+.suodatin button[aria-pressed="true"]::before {
+	content: "✓ ";
+	content: "✓ " / "";
+}
+
 .suodatin-tila {
 	font-weight: 600;
 	margin-bottom: var(--space-l);
@@ -561,8 +567,10 @@ textarea::placeholder {
 
 /* ---------- 15. E4: rajapinnasta ladattu data ---------- */
 /* Lista himmenee, kun sitä päivitetään */
+/* Latauksen aikana listaa ei himmennetä: 50 % läpinäkyvyys pudotti tekstin
+   kontrastin alle 4.5:1 (WCAG 1.4.3). Lataus kerrotaan tilarivillä. */
 .kortit[aria-busy="true"] {
-	opacity: 0.5;
+	cursor: progress;
 }
 
 .suodatin-tila.is-error,
@@ -619,5 +627,21 @@ textarea::placeholder {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------- 17. E6: pakotetut värit (Windowsin suuri kontrasti) ---------- */
+@media (forced-colors: active) {
+	.suodatin button[aria-pressed="true"] {
+		border-width: 4px;
+		text-decoration: underline;
+	}
+
+	.kortti,
+	.lomake,
+	.success-message,
+	.lomake-tila:not(:empty),
+	.navigaatio .info-valikko {
+		border-color: CanvasText;
 	}
 }

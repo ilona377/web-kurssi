@@ -37,6 +37,11 @@ Käytin Claudea. En ollut tehnyt nettisivuja ennen, joten käytin sitä aika pal
 - **Näytä lisää:** E5-tarkistin huomautti, ettei kaikkia otteluita saanut näkyviin, kun rajapinta antoi ne 5 kerrallaan. Sivu haki kaikki sivut automaattisesti ennen kuin näytti mitään. Tekoäly vaihtoi tilalle kurssin mallin mukaisen Näytä lisää -napin, joka seuraa nextiä ja piiloutuu, kun ottelut loppuvat. Samalla korjattiin etusivu: se hakee seuraavan sivun vain, jos tulevia otteluita ei vielä löytynyt kolmea.
 - **prefers-reduced-motion:** liike pois käyttäjille, jotka ovat valinneet sen.
 
+## E6
+
+- **Saavutettavuus:** pyysin tekemään E6:n luennon 11 tarkistuslistan mukaan. Tekoäly ajoi axe 4.10.2:n kaikille sivuille ja tiloille: 0 virhettä. Lisäksi se testasi sivuston näppäimistöllä, 400 %:n zoomilla, tekstin välistyksellä ja pakotetuilla väreillä ja löysi neljä ongelmaa, joita axe ei huomannut: auki jäävä valikko peitti fokuksen, kontrasti putosi latauksen ajaksi, valittu suodatin näkyi vain värinä ja painikkeilta puuttui reuna pakotetuissa väreissä. Ne korjattiin, ja a11y.md:hen kirjattiin WCAG-numerot.
+- **Ruudunlukija ja käyttäjätesti:** NVDA-testin ja käyttäjätestin teen itse. usability.md on pohja, jonka täytän testin jälkeen.
+
 ## Mitä opin
 
 Opin, miten CSS-muuttujat ja tumma tila toimivat, ja ettei brändin väri aina käy tekstiin sellaisenaan. Jatkossa yritän kirjoittaa enemmän itse ja kysyä vasta, kun jumitan.
