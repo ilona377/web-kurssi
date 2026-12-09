@@ -683,3 +683,27 @@ textarea::placeholder {
 .uutiset-viesti {
 	color: var(--color-muted);
 }
+
+/* Luettu uutinen himmenee mutta jää näkyviin. Ei läpinäkyvyyttä, jotta
+   teksti pysyy yli 4.5:1-kontrastissa (E6): vaimeampi väri ja reuna. */
+.uutinen[data-read="true"] {
+	background: var(--color-background);
+	border-left-color: var(--color-border);
+	color: var(--color-muted);
+}
+
+.uutinen[data-read="true"] .uutinen__pvm {
+	color: var(--color-muted);
+}
+
+.uutinen__nappi {
+	margin-top: var(--space-m);
+	background: transparent;
+	color: var(--color-text);
+	border: 2px solid var(--color-primary);
+}
+
+.uutinen[data-read="true"] .uutinen__nappi {
+	border-color: var(--color-border);
+	color: var(--color-muted);
+}

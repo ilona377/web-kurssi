@@ -45,7 +45,7 @@ Käytin Claudea. En ollut tehnyt nettisivuja ennen, joten käytin sitä aika pal
 ## Live-tehtävä: uutiset etusivulle
 
 - **Vaihe 1:** pyysin tekoälyä aloittamaan tehtävän. Se lisäsi etusivulle osion `#news` ja app.js:ään koodin, joka hakee kolme tuoreinta uutista /news-osoitteesta. Jokaisella uutisella on data-id. Päivämäärä muutetaan muotoon 7.12.2026, ja otsikko ja teksti laitetaan textContentilla, jotta &-merkit näkyvät sellaisenaan. Jos uutispalvelu ei vastaa, vain uutisosio näyttää viestin ja muu etusivu toimii.
-- **Seuraavaksi:** Luettu-nappi ja luettujen muistaminen localStorageen.
+- **Vaihe 2:** tekoäly lisäsi jokaiseen uutiseen napin "Merkitse luetuksi". Se asettaa `data-read="true"` ja himmentää uutisen niin, että teksti täyttää yhä kontrastivaatimuksen. Luettujen id:t tallennetaan localStorageen, joten ne pysyvät luettuina uudelleenlatauksen jälkeen ja uusi uutinen näkyy lukemattomana. Saman napin uusi painallus palauttaa uutisen lukemattomaksi.
 
 ## Mitä opin
 

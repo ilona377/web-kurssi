@@ -483,7 +483,34 @@ function suomalainenPaiva(iso) {
   return `${Number(paiva)}.${Number(kuukausi)}.${vuosi}`;
 }
 
-function teeUutinen(uutinen) {
+// Luetut muistetaan uutisen id:n mukaan, joten uusi uutinen (uusi id) on aina lukematon
+const LUETUT = 'lepakot-luetut-uutiset';
+
+function haeLuetut() {
+  try {
+    const tallessa = JSON.parse(localStorage.getItem(LUETUT));
+    return new Set(Array.isArray(tallessa) ? tallessa : []);
+  } catch (virhe) {
+    return new Set(); // ei tallennusta (esim. yksityinen ikkuna): kaikki näkyvät lukemattomina
+  }
+}
+
+function tallennaLuetut(luetut) {
+  try {
+    localStorage.setItem(LUETUT, JSON.stringify([...luetut]));
+  } catch (virhe) {
+    // ei tallennusta: merkintä toimii, kunnes sivu ladataan uudelleen
+  }
+}
+
+function asetaLuettu(kortti, luettu) {
+  kortti.dataset.read = String(luettu);
+  const nappi = kortti.querySelector('.uutinen__nappi');
+  // Napin teksti kertoo tilan myös ruudunlukijalle
+  nappi.textContent = luettu ? 'Luettu ✓ (merkitse lukemattomaksi)' : 'Merkitse luetuksi';
+}
+
+function teeUutinen(uutinen, luetut) {
   const kortti = uutiset.pohja.content.firstElementChild.cloneNode(true);
   kortti.dataset.id = uutinen.id;
 
@@ -494,6 +521,16 @@ function teeUutinen(uutinen) {
   // textContent: otsikko ja teksti näkyvät täsmälleen sellaisina kuin rajapinta ne lähettää (myös &)
   kortti.querySelector('.uutinen__otsikko').textContent = uutinen.title ?? '';
   kortti.querySelector('.uutinen__teksti').textContent = uutinen.text ?? '';
+
+  // Uutinen jää näkyviin, vain himmenee. Napin uusi painallus palauttaa sen lukemattomaksi.
+  asetaLuettu(kortti, luetut.has(uutinen.id));
+  kortti.querySelector('.uutinen__nappi').addEventListener('click', () => {
+    const luettu = kortti.dataset.read !== 'true';
+    asetaLuettu(kortti, luettu);
+    const kaikki = haeLuetut();
+    if (luettu) kaikki.add(uutinen.id); else kaikki.delete(uutinen.id);
+    tallennaLuetut(kaikki);
+  });
   return kortti;
 }
 
@@ -502,7 +539,8 @@ async function lataaUutiset() {
   try {
     const vastaus = await haeUudelleenyrittaen(apiUrl('/news'));
     const uusimmat = (vastaus.items ?? []).slice(0, 3);
-    uutiset.lista.replaceChildren(...uusimmat.map(teeUutinen));
+    const luetut = haeLuetut();
+    uutiset.lista.replaceChildren(...uusimmat.map((u) => teeUutinen(u, luetut)));
     if (uusimmat.length === 0) {
       uutiset.viesti.textContent = 'Ei uutisia juuri nyt.';
     } else {
