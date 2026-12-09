@@ -645,3 +645,41 @@ textarea::placeholder {
 		border-color: CanvasText;
 	}
 }
+
+/* ---------- 18. Live-tehtävä: uutiset etusivulla ---------- */
+.uutiset {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--space-m);
+}
+
+.uutinen {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-left: 6px solid var(--color-primary);
+	border-radius: var(--radius);
+	padding: var(--space-m);
+}
+
+.uutinen__pvm {
+	display: block;
+	font-size: var(--font-size-small);
+	font-weight: 700;
+	color: var(--color-primary-text);
+	margin-bottom: var(--space-xs);
+}
+
+.uutinen__otsikko {
+	font-size: var(--font-size-base);
+	margin-bottom: var(--space-s);
+}
+
+.uutinen__teksti {
+	margin-bottom: 0;
+}
+
+.uutiset-viesti {
+	color: var(--color-muted);
+}

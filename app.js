@@ -464,3 +464,55 @@ if (lomake && lomakeTila) {
     }
   });
 }
+
+
+// ─── 5. Uutiset etusivulle (live-tehtävä) ───────────────────────────────
+// Kolme tuoreinta uutista /news-osoitteesta. Rajapinta antaa uusimman ensin.
+const uutiset = {
+  lista: document.querySelector('#news'),
+  pohja: document.querySelector('#uutinen-pohja'),
+  viesti: document.querySelector('#news-viesti'),
+};
+
+// 2026-12-07 → 7.12.2026. Tehdään merkkijonosta, ei Date-oliolla,
+// jotta aikavyöhyke ei voi siirtää päivää.
+function suomalainenPaiva(iso) {
+  const osat = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
+  if (!osat) return iso || 'Päivä puuttuu';
+  const [, vuosi, kuukausi, paiva] = osat;
+  return `${Number(paiva)}.${Number(kuukausi)}.${vuosi}`;
+}
+
+function teeUutinen(uutinen) {
+  const kortti = uutiset.pohja.content.firstElementChild.cloneNode(true);
+  kortti.dataset.id = uutinen.id;
+
+  const aika = kortti.querySelector('.uutinen__pvm');
+  aika.textContent = suomalainenPaiva(uutinen.date);
+  if (uutinen.date) aika.dateTime = uutinen.date;
+
+  // textContent: otsikko ja teksti näkyvät täsmälleen sellaisina kuin rajapinta ne lähettää (myös &)
+  kortti.querySelector('.uutinen__otsikko').textContent = uutinen.title ?? '';
+  kortti.querySelector('.uutinen__teksti').textContent = uutinen.text ?? '';
+  return kortti;
+}
+
+async function lataaUutiset() {
+  uutiset.viesti.textContent = 'Ladataan uutisia…';
+  try {
+    const vastaus = await haeUudelleenyrittaen(apiUrl('/news'));
+    const uusimmat = (vastaus.items ?? []).slice(0, 3);
+    uutiset.lista.replaceChildren(...uusimmat.map(teeUutinen));
+    if (uusimmat.length === 0) {
+      uutiset.viesti.textContent = 'Ei uutisia juuri nyt.';
+    } else {
+      uutiset.viesti.hidden = true;
+    }
+  } catch (virhe) {
+    // Uutispalvelun vika ei saa rikkoa muuta etusivua: kerrotaan vain tässä osiossa
+    console.error(virhe);
+    uutiset.viesti.textContent = 'Uutisia ei saatu juuri nyt näkyviin. Muut etusivun tiedot toimivat normaalisti.';
+  }
+}
+
+if (uutiset.lista && uutiset.pohja && uutiset.viesti) lataaUutiset();

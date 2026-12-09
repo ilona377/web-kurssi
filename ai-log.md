@@ -42,6 +42,11 @@ Käytin Claudea. En ollut tehnyt nettisivuja ennen, joten käytin sitä aika pal
 - **Saavutettavuus:** pyysin tekemään E6:n luennon 11 tarkistuslistan mukaan. Tekoäly ajoi axe 4.10.2:n kaikille sivuille ja tiloille: 0 virhettä. Lisäksi se testasi sivuston näppäimistöllä, 400 %:n zoomilla, tekstin välistyksellä ja pakotetuilla väreillä ja löysi neljä ongelmaa, joita axe ei huomannut: auki jäävä valikko peitti fokuksen, kontrasti putosi latauksen ajaksi, valittu suodatin näkyi vain värinä ja painikkeilta puuttui reuna pakotetuissa väreissä. Ne korjattiin, ja a11y.md:hen kirjattiin WCAG-numerot.
 - **Ruudunlukija ja käyttäjätesti:** NVDA-testin ja käyttäjätestin teen itse. usability.md on pohja, jonka täytän testin jälkeen.
 
+## Live-tehtävä: uutiset etusivulle
+
+- **Vaihe 1:** pyysin tekoälyä aloittamaan tehtävän. Se lisäsi etusivulle osion `#news` ja app.js:ään koodin, joka hakee kolme tuoreinta uutista /news-osoitteesta. Jokaisella uutisella on data-id. Päivämäärä muutetaan muotoon 7.12.2026, ja otsikko ja teksti laitetaan textContentilla, jotta &-merkit näkyvät sellaisenaan. Jos uutispalvelu ei vastaa, vain uutisosio näyttää viestin ja muu etusivu toimii.
+- **Seuraavaksi:** Luettu-nappi ja luettujen muistaminen localStorageen.
+
 ## Mitä opin
 
 Opin, miten CSS-muuttujat ja tumma tila toimivat, ja ettei brändin väri aina käy tekstiin sellaisenaan. Jatkossa yritän kirjoittaa enemmän itse ja kysyä vasta, kun jumitan.

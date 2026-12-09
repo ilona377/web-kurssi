@@ -66,6 +66,21 @@
       </div>
     </section>
 
+    <!-- Live-tehtävä: kolme tuoreinta uutista rajapinnasta (app.js, osa 5) -->
+    <section aria-labelledby="otsikko-uutiset">
+      <h2 id="otsikko-uutiset">Uutiset</h2>
+      <p id="news-viesti" class="uutiset-viesti">Seuran tuoreimmat uutiset näkyvät tässä.</p>
+      <ul id="news" class="uutiset"></ul>
+
+      <template id="uutinen-pohja">
+        <li class="uutinen">
+          <time class="uutinen__pvm"></time>
+          <h3 class="uutinen__otsikko"></h3>
+          <p class="uutinen__teksti"></p>
+        </li>
+      </template>
+    </section>
+
     <section aria-labelledby="otsikko-tulevat">
       <h2 id="otsikko-tulevat">Seuraavat ottelut</h2>
       <p id="ottelu-tila" class="suodatin-tila" role="status">Seuraavat ottelut päivittyvät tähän seuran otteluohjelmasta. Koko ohjelma, tulokset ja harjoitusajat ovat <a href="listing.html">otteluohjelmasivulla</a>.</p>
